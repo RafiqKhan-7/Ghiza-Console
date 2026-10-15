@@ -1,15 +1,23 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-
+import "./index.css"
+import Sidebar from './components/Sidebar'
+import { Route, Routes } from 'react-router-dom'
+import Dashboard from './pages/Dashboard'
+import Orders from './pages/Orders'
+import AdminLayout from './layouts/AdminLayout'
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
-    
+      <Sidebar className= "hidden lg:block" />
+      <Routes>
+        <Route element={<AdminLayout />}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/orders" element={<Orders />} />
+          {/* <Route path="/menu" element={<Menu />} />
+          <Route path="/settings" element={<Settings />} /> */}
+        </Route>
+      </Routes>
+
     </>
   )
 }
