@@ -1,25 +1,27 @@
-import "./index.css"
-import Sidebar from './components/Sidebar'
-import { Route, Routes } from 'react-router-dom'
-import Dashboard from './pages/Dashboard'
-import Orders from './pages/Orders'
-import AdminLayout from './layouts/AdminLayout'
-function App() {
+import "./index.css";
+import { Routes, Route } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
+import Orders from "./pages/Orders";
+import Menu from "./pages/Menu";
+import Login from "./pages/Login";
+import AdminLayout from "./layouts/AdminLayout";
+import ProtectedRoute from "./components/ProtectedRoute";
 
+function App() {
   return (
     <>
-      <Sidebar className= "hidden lg:block" />
       <Routes>
-        <Route element={<AdminLayout />}>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/orders" element={<Orders />} />
-          {/* <Route path="/menu" element={<Menu />} />
-          <Route path="/settings" element={<Settings />} /> */}
+        <Route path="/login" element={<Login />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AdminLayout />}>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/menu" element={<Menu />} />
+          </Route>
         </Route>
       </Routes>
-
     </>
-  )
+  );
 }
 
-export default App
+export default App;

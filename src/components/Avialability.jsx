@@ -15,7 +15,7 @@ function Avialability() {
                 </div>
                 <SwitchButton />
             </div>
-            <p className='hidden lg:block border-t border-gray-300 text-gray-500 my-4 py-2 font-medium'>Today's hours are 11:00 - 23:00. Pausing hides the kitchen in the app immediately and any order in the queue is unaffected.</p>
+            <p className='hidden md:block border-t border-gray-300 text-gray-500 my-4 py-2 font-medium'>Today's hours are 11:00 - 23:00. Pausing hides the kitchen in the app immediately and any order in the queue is unaffected.</p>
         </div>
     )
 }

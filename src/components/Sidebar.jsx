@@ -1,8 +1,9 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import "../App.css";
 
-function Sidebar({className = ""}) {
+function Sidebar({ className = "", setPageTitle }) {
+    const navigate = useNavigate();
     const navLinks = [
         ["Dashboard", "/"],
         ["Orders", "/orders"],
@@ -15,6 +16,10 @@ function Sidebar({className = ""}) {
         ["Settings", "/settings"]
     ];
 
+    function handleLogout() {
+        localStorage.removeItem("isLoggedIn");
+        navigate("/login", { replace: true });
+    }
     return (
         <aside className={`fixed top-0 left-0 z-50 flex h-screen w-62.5 flex-col overflow-hidden border-r border-gray-200 bg-white ${className}`}>
             <div className="flex flex-col border-b border-gray-200 p-4">
@@ -28,6 +33,7 @@ function Sidebar({className = ""}) {
                             key={label}
                             to={path}
                             end={path === "/"}
+                            onClick={() => setPageTitle(label)}
                             className={({ isActive }) =>
                                 `block rounded-lg px-4 py-2.5 text-justify text-sm font-medium transition-colors ${isActive
                                     ? "bg-blue-50 text-blue-900"
@@ -48,7 +54,7 @@ function Sidebar({className = ""}) {
                         <span className='text-sm'>Super admin</span>
                     </div>
                 </div>
-                <button className='border border-gray-300 py-1.5 my-2 rounded-full hover:bg-gray-100 text-md font-medium'>Sign out</button>
+                <button className='border border-gray-300 py-1.5 my-2 rounded-full hover:bg-gray-100 text-md font-medium' onClick={handleLogout}>Sign out</button>
             </div>
         </aside>
     );
