@@ -13,17 +13,25 @@ function Login() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (!formData.email.trim() || !formData.password ) {
+    if (!formData.email.trim() || !formData.password) {
       setError("Please enter your email and password.");
       return;
     }
-    else if(formData.password.length <8)
-    {
+    else if (formData.password.length < 8) {
       setError("password must be at least 8 charactors");
     }
-    else{
+    else {
+      let localData = JSON.parse(localStorage.getItem("localData") || "[]");
+      if (!Array.isArray(localData)) {
+        localData = [];
+      }
+      const userData = {
+        email: formData.email.trim(),
+        password: formData.password,
+      }
 
-      
+      localData.push(userData);
+      localStorage.setItem("localData", JSON.stringify(localData));
       setError("");
       localStorage.setItem("isLoggedIn", "true");
       navigate("/", { replace: true });

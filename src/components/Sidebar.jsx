@@ -8,8 +8,8 @@ function Sidebar({ className = "", setPageTitle }) {
         ["Dashboard", "/"],
         ["Orders", "/orders"],
         ["Menu", "/menu"],
-        ["Discount Codes", "/discount_codes"],
-        ["Users & Roles", "/users-roles"],
+        ["Discount Codes", "/discounts"],
+        ["Users & Roles", "/users&roles"],
         ["Restaurants", "/restaurants"],
         ["Reviews", "/reviews"],
         ["Payouts", "/payouts"],
@@ -48,7 +48,7 @@ function Sidebar({ className = "", setPageTitle }) {
             </div>
             <div className='px-5 py-2 flex flex-col border-t border-gray-200 '>
                 <div className='flex justify-start items-center gap-2'>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-500 text-white font-bold">RK</div>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-(--warn) text-white font-bold">RK</div>
                     <div>
                         <h1 className='text-md font-bold'>Rafiq Khan</h1>
                         <span className='text-sm'>Super admin</span>

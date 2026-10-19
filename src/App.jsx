@@ -6,7 +6,11 @@ import Menu from "./pages/Menu";
 import Login from "./pages/Login";
 import AdminLayout from "./layouts/AdminLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
-
+import Discounts from "./pages/Discounts";
+import Users_roles from "./pages/Users&roles";
+import Restaurants from "./pages/Restaurants";
+import Reviews from "./pages/Reviews";
+import Payouts from "./pages/Payouts";
 function App() {
   return (
     <>
@@ -17,6 +21,11 @@ function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/orders" element={<Orders />} />
             <Route path="/menu" element={<Menu />} />
+            <Route path="/discounts" element={<Discounts />} />
+            <Route path="/users&roles" element ={<Users_roles/>} />
+            <Route path="/restaurants" element = {<Restaurants/>} />
+            <Route path="/reviews" element ={<Reviews/>} />
+            <Route path="/payouts" element ={<Payouts/>} />
           </Route>
         </Route>
       </Routes>
