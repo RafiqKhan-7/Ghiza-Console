@@ -1,17 +1,36 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-
+import "./index.css";
+import { Routes, Route } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
+import Orders from "./pages/Orders";
+import Menu from "./pages/Menu";
+import Login from "./pages/Login";
+import AdminLayout from "./layouts/AdminLayout";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Discounts from "./pages/Discounts";
+import Users_roles from "./pages/Users&roles";
+import Restaurants from "./pages/Restaurants";
+import Reviews from "./pages/Reviews";
+import Payouts from "./pages/Payouts";
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-    
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AdminLayout />}>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/menu" element={<Menu />} />
+            <Route path="/discounts" element={<Discounts />} />
+            <Route path="/users&roles" element ={<Users_roles/>} />
+            <Route path="/restaurants" element = {<Restaurants/>} />
+            <Route path="/reviews" element ={<Reviews/>} />
+            <Route path="/payouts" element ={<Payouts/>} />
+          </Route>
+        </Route>
+      </Routes>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
