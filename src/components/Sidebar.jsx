@@ -54,7 +54,7 @@ function Sidebar({ className = "", setPageTitle }) {
                         <span className='text-sm'>Super admin</span>
                     </div>
                 </div>
-                <button className='border border-gray-300 py-1.5 my-2 rounded-full hover:bg-gray-100 text-md font-medium' onClick={handleLogout}>Sign out</button>
+                <button className='border border-gray-300 py-1.5 my-2 rounded-full hover:bg-(--muted) text-md font-medium' onClick={handleLogout}>Sign out</button>
             </div>
         </aside>
     );

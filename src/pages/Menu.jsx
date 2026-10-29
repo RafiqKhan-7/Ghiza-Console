@@ -10,8 +10,8 @@ function Menu() {
          <button className='block md:hidden py-1 px-2  bg-(--hieghtest-day) text-(--white) rounded-full text-sm cursor-pointer'>+ Add</button>
       </div>
       <div className='hidden sm:block'>
-      <table className='w-full text-left border-collapse bg-(--white) my-5 rounded-lg'>
-        <thead className='bg-slate-50'>
+      <table className='w-full text-left border-collapse bg-(--white) my-5 overflow-hidden rounded-2xl'>
+        <thead className='bg-(--bg)'>
           <tr className='text-xs font-semibold uppercase tracking-wide text-slate-500'>
             <th className='px-5 py-3.5'>SECTION</th>
             <th className='px-5 py-3.5'>ITEM</th>
@@ -20,8 +20,8 @@ function Menu() {
             <th className='px-5 py-3.5'>IN STOCK</th>
           </tr>
         </thead>
-        <tbody className='divide-y divide-slate-100'>
-          <tr className="transition-colors hover:bg-slate-50">
+        <tbody className='divide-y divide-(--bg)'>
+          <tr className="transition-colors hover:bg-(--bg)">
             <td className=' px-5 py-4 text-sm font-semibold text-teal-700'>Popular</td>
             <td className=' px-5 py-4 text-sm font-medium text-slate-800'>Chapli Kabab <br /> Lorem ipsum dolor sit amet.</td>
             <td className=' px-5 py-4 text-sm font-medium text-slate-800'>AFG 450</td>

@@ -1,51 +1,31 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../index.css"
 import "../App.css"
 
-function Orders({ord}) {
+function Orders() {
 
-  const [accept, setAccept] = useState(false);
-  function handleAccept() {
-    setAccept(true);
-    let accepted = "Accepted";
-    localStorage.setItem("orderStatus", accepted);
+  const [orders, setOrders] = useState([]);
+
+  useEffect(() => {
+    fetch("/src/data/data.json")
+      .then((response) => response.json())
+      .then(function(data){
+        console.log(data)
+        setOrders(data.orders)
+      })
+      .catch((error) => console.error(error));
+      
+  }, []);
+
+  function handleAccept(id) {
+    const updatedOrders = orders.map((order) =>
+      order.id === id ? { ...order, status: "Accepted" } : order
+    );
     
+    setOrders(updatedOrders);
+    localStorage.setItem("orders", JSON.stringify(updatedOrders));
   }
 
-  const orders = [
-    {
-      id: "#TS-0930",
-      customer: "Asif Khan",
-      payment: "AFHGAN BANK",
-      total: "AFN 400",
-      status: "Accept",
-      time : "09:11",
-      food: "1 × Chapli Kabab ",
-      extr:"1 × Doogh"
-    },
-    {
-      id: "#SH-4930",
-      customer: "Shakir",
-      payment: "AZIZI BANK",
-      total: "AFN 360",
-      status: "Accept",
-      time : "11:09",
-      food: "1 × Kabuli",
-      extr: "1 × Salad"
-
-    },
-    {
-      id: "#SF-7130",
-      customer: "Javeed Ahmad",
-      payment: "HesabPay",
-      total: "AFN 280",
-      status: "Accept",
-      time : "12:01",
-      food: "1 × Biryani",
-      extr:"1 × Coca Cola"
-
-    },
-  ];
 
 
   return (
@@ -73,14 +53,14 @@ function Orders({ord}) {
                 <tr key={order.id} className="transition-colors hover:bg-slate-50">
                   <td className=" px-5 py-4 text-sm font-semibold text-teal-700"> {order.id} <br /> <span>{order.time}</span></td>
                   <td className=" px-5 py-4 text-sm font-medium text-slate-800">
-                    {order.customer} <br /> 
+                    {order.customer} <br />
                     <span className="text-(--muted)">{order.food} </span>
                     <span className="text-(--muted)">{order.extr}</span>
                   </td>
                   <td className=" px-5 py-4 text-sm font-semibold text-slate-600">{order.payment}</td>
                   <td className=" px-5 py-4 text-sm font-semibold text-slate-500">{order.total}</td>
-                  <td className={` px-5 py-4 cursor-pointer`} onClick={handleAccept}>
-                    <span className={`inline-flex rounded-full px-2.5 py-1.5 bg-(--brand) text-xs font-semibold text-(--white) ${accept? "bg-(--ok)":""}`}>{accept? "Accepted":order.status}
+                  <td className={` px-5 py-4 cursor-pointer`} onClick={() => handleAccept(order.id)}>
+                    <span className={`inline-flex rounded-full px-2.5 py-1.5 bg-(--brand) text-xs font-semibold text-(--white) ${order.status === "Accepted" ? "bg-(--ok)" : ""}`}>{order.status}
                     </span>
                   </td>
                 </tr>
@@ -110,7 +90,7 @@ function Orders({ord}) {
         </div>
         <p className="inline-block text-sm "><span>No Salad</span></p>
         <div className="flex flex-col gap-2">
-          <button onClick={handleAccept} className={`w-full rounded-lg bg-(--brand) px-4 py-2.5 text-sm font-semibold text-white hover:bg-(--brand-hover) ${accept ? "bg-(--ok) hover:bg-(--ok)" : ""}`} >{accept? "Accepted":"Accept order"}</button>
+          <button className={`w-full rounded-lg bg-(--brand) px-4 py-2.5 text-sm font-semibold text-white hover:bg-(--brand-hover) `} >Accept</button>
           <button className="w-full rounded-lg bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100">Reject and refund</button>
         </div>
       </div>
