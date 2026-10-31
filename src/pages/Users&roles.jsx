@@ -1,64 +1,20 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import "../App.css";
 function Users_roles() {
-    const orders = [
-        {
-            id: "#SF-4928",
-            name: "Sara Ahmadi",
-            address: "sara@gmail.af",
-            role: "Restaurant owner",
-            scop: "All branches",
-            lastActive: "1 hour ago",
-            manage: "Edit",
-            status: "owner",
-        },
-        {
-            id: "#SF-1034",
-            name: "Ali Khan",
-            address: "khan@gmail.af",
-            role: "Branch manager",
-            scop: "Shar-e-Naw branch",
-            lastActive: "30 min ago",
-            manage: "Edit",
-            status: "manager",
-        },
-        {
-            id: "#SF-4930",
-            name: "Javeed Ahmad",
-            address: "ahmad@gmail.af",
-            role: "Super admin",
-            scop: "platform-wide",
-            lastActive: "2 hours ago",
-            manage: "Edit",
-            status: "admin",
-        },
-    ];
-    const customerOrders = [
-        {
-            id: "#SF-4928",
-            name: "Sara Ahmadi",
-            phone: "+93781093980",
-            orders: "5",
-            spent: "AFN 24,200",
-            status: "active",
-        },
-        {
-            id: "#SF-1034",
-            name: "Ali Khan",
-            phone: "+93770009990",
-            orders: "0",
-            spent: "AFN 0",
-            status: "blocked",
-        },
-        {
-            id: "#SF-4930",
-            name: "Javeed Ahmad",
-            phone: "+93770938848",
-            orders: "5",
-            spent: "AFN 33,000",
-            status: "active",
-        },
-    ];
+   
+    const [usersOrders, setUsersOrders] = useState([]);
+    const [usersCustomerOrders, setUsersCustomerOrders] = useState([])
+
+     useEffect(() => {
+            fetch("/src/data/data.json")
+                .then((response) => response.json())
+                .then((data) =>{
+                    setUsersCustomerOrders(data.usersCustomerOrders)
+                    setUsersOrders(data.usersOrders)
+                })
+                .catch((error) => console.error(error));
+        }, []);
+
 
     const statusStyles = {
         admin: "bg-(--dark) text-(--white)",
@@ -71,13 +27,14 @@ function Users_roles() {
 
     return (
         <>
-            <div>
-                <div className='grid grid-cols-1 md:grid-cols-[2fr_0.3fr] gap-12'>
-                    <p className='font-inter text-(--muted)'>Roles are granted per restaurant. A person can be an owner at one restaurant and a branch manager at another - the console resolves the union at sign-in</p>
-                    <button className=' rounded-4xl bg-(--brand) text-(--white) font-semibold'>+ Invite person</button>
+            <div className='hidden md:grid grid-cols-1'>
+                <div className='hidden md:grid grid-cols-1 md:grid-cols-[2fr_0.3fr] gap-12'>
+                    <p className='font-inter text-(--muted) text-sm md:text-md'>Roles are granted per restaurant. A person can be an owner at one restaurant and a branch manager at another - the console resolves the union at sign-in</p>
+                    <button className=' rounded-4xl bg-(--brand) text-(--white) text-sm font-semibold'>+ Invite person</button>
                 </div>
-                <div className="hidden md:block my-5 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-                    <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+
+                <div className="hidden md:block my-5 overflow-hidden rounded-xl border border-(--border-color) bg-(--white) shadow-sm">
+                    <div className="flex items-center justify-between border-b border-(--border-color) px-5 py-4">
                         <h2 className="text-base font-semibold text-slate-800">Recent Orders</h2>
                     </div>
                     <div className="">
@@ -92,7 +49,7 @@ function Users_roles() {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-100">
-                                {orders.map((order) => (
+                                {usersOrders.map((order) => (
                                     <tr key={order.id} className="transition-colors hover:bg-slate-50">
                                         <td className="px-5 py-5">
                                             <div className='flex gap-2 items-center'>
@@ -132,7 +89,7 @@ function Users_roles() {
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-(--border-color)">
-                                    {customerOrders.map((order) => (
+                                    {usersCustomerOrders.map((order) => (
                                         <tr key={order.id} className="transition-colors hover:bg-(--hover-bg)">
                                             <td className="px-3 py-5 font-inter">
                                                 <div>
@@ -211,34 +168,33 @@ function Users_roles() {
                             </table>
                         </div>
                     </section>
-
                 </div>
             </div>
 
             {/* MOBILE */}
-            <div className='hidden'>
-                <div className='flex justify-between items-center px-2'>
-                    <p>STAFF</p>
-                    <button className='px-3 py-2 rounded-4xl bg-(--brand-soft) text-(--brand) font-semibold '>+ Invite</button>
+            <div className='grid md:hidden'>
+                <div className='grid md:hidden grid-cols-[1fr_0.5fr] items-center justify-between'>
+                    <p className='font-inter text-(--muted) text-sm md:text-md'>STAFF</p>
+                    <button className=' rounded-4xl bg-(--brand-soft) text-(--brand) font-semibold'>+ Invite</button>
                 </div>
-                <div className="hidden md:block my-5 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                <div className=" md:block my-5 overflow-hidden rounded-xl border border-(--border-color) bg-(--white) shadow-sm">
                     <div className="">
                         <table className="w-full border-collapse text-left">
-                            <tbody className="divide-y divide-slate-100 flex flex-col">
-                                {orders.map((order) => (
+                            <tbody className="divide-y divide-(--border-color) flex flex-col">
+                                {usersOrders.map((order) => (
                                     <tr key={order.id} className="transition-colors hover:bg-(--hover-bg) flex justify-between items-center px-2">
                                         <td className="px-5 py-5">
                                             <div className='flex gap-2 items-center'>
                                                 <div className='w-9 h-9 rounded-full bg-(--brand) inline-flex items-center justify-center font-bold text-(--white)'>{order.name.slice(0, 1).toUpperCase()}</div>
                                                 <div>
                                                     <h3 className='font-semibold'>{order.name}</h3>
-                                                    <span className='text-sm'>{order.scop}.</span>
+                                                    <span className='text-sm'>{order.scop} ● </span>
                                                     <span className='text-sm'>{order.lastActive}</span>
                                                 </div>
                                             </div>
                                         </td>
                                         <td className="">
-                                            <span className={`inline-flex rounded-full px-2.5 py-1 text-sm font-semibold ${statusStyles[order.status]}`}>{order.role}</span>
+                                            <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${statusStyles[order.status]}`}>{order.role}</span>
                                         </td>
                                     </tr>
                                 ))}
@@ -246,6 +202,26 @@ function Users_roles() {
                         </table>
                     </div>
                 </div>
+                <table className="w-full  text-left">
+                    <tbody className="">
+                        {usersCustomerOrders.map((order) => (
+                            <tr key={order.id} className=" transition-colors hover:bg-(--hover-bg) flex justify-between items-center px-2 bg-white rounded-lg my-2">
+                                <td className="px-5 py-5">
+                                    <div className='flex gap-2 items-center'>
+                                        <div>
+                                            <h3 className='font-semibold'>{order.name}</h3>
+                                            <span className='text-sm'>{order.orders} orders ● </span>
+                                            <span className='text-sm'>{order.spent}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td className="">
+                                    <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${statusStyles[order.status]}`}>{order.status}</span>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
             </div>
 
         </>

@@ -54,7 +54,7 @@ function Reviews() {
 
       {/* MOBILE REVIEW PAGE */}
       <div className="font-inter flex flex-col gap-4 md:hidden">
-        <div className="flex gap-10 items-center rounded-xl border border-(--border-color) bg-(--white) p-4">
+        <div className="flex gap-5 items-center rounded-xl border border-(--border-color) bg-(--white) py-4 px-2">
           <h2 className="text-2xl font-bold text-(--dark)">5.3</h2>
           <p className="mt-1 text-sm text-(--muted)"><span>1,805 reviews</span> • Two waiting for a reply.</p>
         </div>

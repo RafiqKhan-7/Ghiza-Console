@@ -3,8 +3,10 @@ import SwitchButton from '../components/SwitchButton';
 
 function Discounts() {
 
-    const [formData, setFormData] = useState([{ code: "", value: "", cap: "", date: "" }])
+    const [formData, setFormData] = useState({code: "", "discount-type":"Percentage", value: "", cap: "", date: ""});
+
     const [error, setError] = useState("");
+
     function handleChange(e) {
         const { name, value } = e.target;
         setFormData({ ...formData, [name]: value, })
