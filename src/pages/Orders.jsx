@@ -17,6 +17,8 @@ function Orders() {
       
   }, []);
 
+
+
   function handleAccept(id) {
     const updatedOrders = orders.map((order) =>
       order.id === id ? { ...order, status: "Accepted" } : order
@@ -90,7 +92,7 @@ function Orders() {
         </div>
         <p className="inline-block text-sm "><span>No Salad</span></p>
         <div className="flex flex-col gap-2">
-          <button className={`w-full rounded-lg bg-(--brand) px-4 py-2.5 text-sm font-semibold text-white hover:bg-(--brand-hover) `} >Accept</button>
+          <button className={`w-full rounded-lg bg-(--brand) px-4 py-2.5 text-sm font-semibold text-white hover:bg-(--brand-hover) accept`}  >Accept</button>
           <button className="w-full rounded-lg bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100">Reject and refund</button>
         </div>
       </div>
