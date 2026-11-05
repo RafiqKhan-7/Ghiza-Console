@@ -1,34 +1,22 @@
 import React, { useState, useEffect } from "react";
 import "../index.css"
 import "../App.css"
+import { useNavigate } from "react-router-dom";
 
 function Orders() {
-
   const [orders, setOrders] = useState([]);
+   const navigate = useNavigate();
 
   useEffect(() => {
     fetch("/src/data/data.json")
       .then((response) => response.json())
-      .then(function(data){
+      .then(function (data) {
         console.log(data)
         setOrders(data.orders)
       })
       .catch((error) => console.error(error));
-      
+
   }, []);
-
-
-
-  function handleAccept(id) {
-    const updatedOrders = orders.map((order) =>
-      order.id === id ? { ...order, status: "Accepted" } : order
-    );
-    
-    setOrders(updatedOrders);
-    localStorage.setItem("orders", JSON.stringify(updatedOrders));
-  }
-
-
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-5 items-start justify-start">
@@ -52,7 +40,10 @@ function Orders() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {orders.map((order) => (
-                <tr key={order.id} className="transition-colors hover:bg-slate-50">
+                <tr key={order.id} onClick={() =>
+                  navigate("/order-details",{state:{order:order}},
+                  )
+                } className="transition-colors hover:bg-slate-50 cursor-pointer">
                   <td className=" px-5 py-4 text-sm font-semibold text-teal-700"> {order.id} <br /> <span>{order.time}</span></td>
                   <td className=" px-5 py-4 text-sm font-medium text-slate-800">
                     {order.customer} <br />
@@ -61,7 +52,7 @@ function Orders() {
                   </td>
                   <td className=" px-5 py-4 text-sm font-semibold text-slate-600">{order.payment}</td>
                   <td className=" px-5 py-4 text-sm font-semibold text-slate-500">{order.total}</td>
-                  <td className={` px-5 py-4 cursor-pointer`} onClick={() => handleAccept(order.id)}>
+                  <td className={` px-5 py-4 cursor-pointer`}>
                     <span className={`inline-flex rounded-full px-2.5 py-1.5 bg-(--brand) text-xs font-semibold text-(--white) ${order.status === "Accepted" ? "bg-(--ok)" : ""}`}>{order.status}
                     </span>
                   </td>

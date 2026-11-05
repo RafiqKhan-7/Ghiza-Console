@@ -187,5 +187,11 @@
     { "day": "Friday", "hours": "13:00 - 00:30", "open": true },
     { "day": "Saturday", "hours": "11:00 - 23:00", "open": true },
     { "day": "Sunday", "hours": "Closed", "open": false }
+    ],
+     "navItems": [
+        {"MoveTo":"Dashboard", "name": "Home", "path": "/"},
+        {"MoveTo":"Orders", "name": "Orders", "path": "/orders"},
+        {"MoveTo":"Menu", "name": "Menu", "path": "/menu" },
+        {"MoveTo":"More", "name": "More", "path": "/more"}
     ]
 }

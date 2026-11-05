@@ -24,7 +24,7 @@ function Sidebar({ className = "", setPageTitle }) {
         <aside className={`fixed top-0 left-0 z-50 flex h-screen w-62.5 flex-col overflow-hidden border-r border-gray-200 bg-white ${className}`}>
             <div className="flex flex-col border-b border-gray-200 p-4">
                 <h1 className='text-xl font-bold text-gray-950'>Ghiza Console </h1>
-                <span className="text-sm font-medium text-gray-600">All 0 restaurants</span>
+                <span className="text-sm font-medium text-gray-600">All 4 restaurants</span>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-3 py-5 [&::-webkit-scrollbar]:hidden">
                 <nav className="flex flex-col gap-1">

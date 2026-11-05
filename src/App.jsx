@@ -13,6 +13,7 @@ import Reviews from "./pages/Reviews";
 import Payouts from "./pages/Payouts";
 import Settings from "./pages/Settings";
 import More from "./pages/More";
+import OrderDetails from "./components/OrderDetails";
 function App() {
   return (
     <>
@@ -22,6 +23,7 @@ function App() {
           <Route element={<AdminLayout />}>
             <Route path="/" element={<Dashboard />} />
             <Route path="/orders" element={<Orders />} />
+            <Route path="/order-details" element ={<OrderDetails/>}/>
             <Route path="/menu" element={<Menu />} />
             <Route path="/discounts" element={<Discounts />} />
             <Route path="/users&roles" element={<Users_roles />} />
