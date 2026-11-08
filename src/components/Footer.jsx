@@ -15,7 +15,7 @@ function Footer({ className = "", setPageTitle }) {
     ];
 
     return (
-        <footer navItems = {navItems} className={`fixed mx-auto bottom-0 z-50 w-full border-t border-(--border-color) bg-(--white) shadow-lg md:hidden ${className}`}>
+        <footer className={`fixed mx-auto bottom-0 z-50 w-full border-t border-(--border-color) bg-(--white) shadow-lg md:hidden ${className}`}>
             <nav className="mx-auto flex w-full items-center justify-around">
                 {navItems.map(({MoveTo, name, path, icon: Icon }) => (
                     <NavLink key={name} to={path} end={path === "/"} onClick={() => setPageTitle(MoveTo)} className={({ isActive }) =>
