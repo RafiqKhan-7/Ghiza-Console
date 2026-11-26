@@ -5,8 +5,40 @@ import { useNavigate } from "react-router-dom";
 
 function Orders() {
   const [orders, setOrders] = useState([]);
-   const navigate = useNavigate();
+  const [status, setStatus] = useState("pending");
+  const [isLoading, setIsLoading] = useState(false);
 
+  const navigate = useNavigate();
+
+  const handleAccept = async () => {
+    setIsLoading(true);
+    try {
+      setStatus("accepted");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+  const handleRejectAndRefund = async () => {
+    setIsLoading(true);
+
+    try {
+      setStatus("rejected");
+    }
+    finally {
+      setIsLoading(false);
+    }
+  }
+  const badgeStyles = {
+    pending: "bg-sky-100 text-sky-700",
+    accepted: "bg-emerald-100 text-emerald-700",
+    rejected: "bg-red-100 text-red-700",
+  };
+
+  const badgeLabels = {
+    pending: "New",
+    accepted: "Accepted",
+    rejected: "Refunded",
+  };
   useEffect(() => {
     fetch("/src/data/data.json")
       .then((response) => response.json())
@@ -17,6 +49,8 @@ function Orders() {
       .catch((error) => console.error(error));
 
   }, []);
+
+
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-5 items-start justify-start">
@@ -41,7 +75,7 @@ function Orders() {
             <tbody className="divide-y divide-slate-100">
               {orders.map((order) => (
                 <tr key={order.id} onClick={() =>
-                  navigate("/order-details",{state:{order:order}},
+                  navigate("/order-details", { state: { order: order } },
                   )
                 } className="transition-colors hover:bg-slate-50 cursor-pointer">
                   <td className=" px-5 py-4 text-sm font-semibold text-teal-700"> {order.id} <br /> <span>{order.time}</span></td>
@@ -52,7 +86,7 @@ function Orders() {
                   </td>
                   <td className=" px-5 py-4 text-sm font-semibold text-slate-600">{order.payment}</td>
                   <td className=" px-5 py-4 text-sm font-semibold text-slate-500">{order.total}</td>
-                  <td className={` px-5 py-4 cursor-pointer`}>
+                  <td className={` px-5 py-4 cursor-pointer`} onClick={(e) => e.stopPropagation()}>
                     <span className={`inline-flex rounded-full px-2.5 py-1.5 bg-(--brand) text-xs font-semibold text-(--white) ${order.status === "Accepted" ? "bg-(--ok)" : ""}`}>{order.status}
                     </span>
                   </td>
@@ -83,8 +117,32 @@ function Orders() {
         </div>
         <p className="inline-block text-sm "><span>No Salad</span></p>
         <div className="flex flex-col gap-2">
-          <button className={`w-full rounded-lg bg-(--brand) px-4 py-2.5 text-sm font-semibold text-white hover:bg-(--brand-hover) accept`}  >Accept</button>
-          <button className="w-full rounded-lg bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100">Reject and refund</button>
+          {status === "pending" ? (
+            <>
+              <button
+                type="button"
+                disabled={isLoading}
+                onClick={handleAccept}
+                className="accept w-full rounded-lg bg-(--brand) px-4 py-2.5 text-sm font-semibold text-white hover:bg-(--brand-hover) disabled:opacity-50"
+              >
+                {isLoading ? "Processing..." : "Accept"}
+              </button>
+              <button
+                type="button"
+                disabled={isLoading}
+                onClick={handleRejectAndRefund}
+                className="w-full rounded-lg bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100 disabled:opacity-50"
+              >
+                {isLoading ? "Processing..." : "Reject and refund"}
+              </button>
+            </>
+          ) : (
+            <div className="rounded-lg bg-slate-50 px-4 py-2.5 text-center text-sm font-medium text-slate-700">
+              {status === "accepted"
+                ? "Order accepted — ready to prepare."
+                : "Order rejected and AFN 250 refund initiated."}
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -6,7 +6,7 @@ export default function Settings() {
     const [days, setDays] = useState([]);
     const [saved, setSaved] = useState(false);
      const [restaurant, setRestaurant] = useState({
-        name: "Sufra Kabab House",
+        name: "Kowata Kabab House",
         address: "Street 15, Share-e-Naw, Kabul",
         prepTime: "25 - 35 min",
         minimumOrder: "AFN 200",
