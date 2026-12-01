@@ -10,7 +10,7 @@ function Menu() {
   const [add, setAdd] = useState(false);
   const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState([]);
-  
+
   const [formData, setFormData] = useState({
     section: "",
     itemName: "",
@@ -23,7 +23,7 @@ function Menu() {
   useEffect(() => {
     async function fetchMenu() {
       try {
-        const res = await fetch(GET_ITEM);
+        const res = await fetch(GET_ITEM, { credentials: "include",});
         const data = await res.json();
         if (res.ok) {
           setUserData(data.items || []);
@@ -55,7 +55,8 @@ function Menu() {
       return;
     }
 
-    const payload = {...formData, roleID: user.roleID, inStock: formData.status === "Available"};
+    const payload = { ...formData, price: Number(formData.price), inStock: formData.status === "Available"};
+
 
     try {
       const res = await fetch(ADD_ITEM, {
@@ -63,9 +64,9 @@ function Menu() {
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include",
         body: JSON.stringify(payload),
       });
-
       const data = await res.json();
 
       if (!res.ok) {
@@ -114,7 +115,7 @@ function Menu() {
               userData.map((item, index) => (
                 <tr key={item.id || index} className="transition-colors hover:bg-(--bg)">
                   <td className=' px-5 py-4 text-sm font-semibold text-teal-700'>{item.section}</td>
-                
+
                   <td className=' px-5 py-4 text-sm font-medium text-slate-800'>{item.itemName}<br />{item.desc}.</td>
                   <td className=' px-5 py-4 text-sm font-medium text-slate-800'>AFG {item.price}</td>
                   <td className={`px-5 py-4 text-sm font-medium  ${item.status === "Available" ? "text-(--ok)" : "text-(--danger)"}`}>

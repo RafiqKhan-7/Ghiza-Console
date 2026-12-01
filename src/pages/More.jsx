@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom';
 import { FaAngleRight } from "react-icons/fa";
+import Logout from './Logout';
 function More({ setPageTitle }) {
     const navigate = useNavigate();
     const navItems = [
@@ -58,7 +59,9 @@ function More({ setPageTitle }) {
                 </div>
             </div>
             <div>
-                <button className={`w-full rounded-full text-md font-semibold bg-(--danger-bg) text-(--danger) py-2 `} onClick={handleLogout}>Sign out</button>
+                <button className={`w-full rounded-full text-md font-semibold bg-(--danger-bg) text-(--danger) py-2 flex justify-center items-center `}>
+                    <Logout/>
+                </button>
             </div>
         </>
 

@@ -34,7 +34,7 @@ function Dashboard() {
       <div className='flex justify-between items-center py-5 px-4 bg-(--review-queue-bg) rounded-2xl'>
         <div className='text-(--review-queue-color) '>
           <h1 className='font-bold text-wrap'>2 restaurants are awaiting approval</h1>
-          <p className='font-normal'><span className='hidden md:block'>Document submited-verify the licence and bank details before going live.span </span><span className='block md:hidden'>verify the licence and bank details</span> </p>
+          <p className='font-normal'><span className='hidden md:block'>Document submited-verify the licence and bank details before going live. </span><span className='block md:hidden'>verify the licence and bank details</span> </p>
         </div>
         <button className='bg-(--dark) text-(--bg) rounded-3xl py-2 px-3 text-sm font-medium flex items-center gap-2'>Reveiw <span className='hidden md:block'>queue</span></button>
       </div>

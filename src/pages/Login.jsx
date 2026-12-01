@@ -1,23 +1,21 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import "../App.css";
+import api from "../api/axios";
 
 const LOGIN_API = "http://localhost:3000/api/auth/login";
 const SIGNUP_API = "http://localhost:3000/api/auth/register";
 
 function Login() {
   const [isSignup, setIsSignup] = useState(false);
-
   const [formData, setFormData] = useState({name: "", email: "", password: "", phone: ""});
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
   const navigate = useNavigate();
 
   function handleChange(e) {
     const { name, value } = e.target;
-
     setFormData(prev => ({
       ...prev,
       [name]: value
@@ -35,8 +33,8 @@ function Login() {
       return;
     }
 
-    if (isSignup && !name.trim()) {
-      setError("Please enter your full name.");
+    if (isSignup && (!name.trim() || !phone.trim())) {
+      setError("Please enter your full name or phone number.");
       return;
     }
 
@@ -45,14 +43,8 @@ function Login() {
       return;
     }
 
-    if (isSignup && !phone.trim()) {
-      setError("Please enter your phone number.");
-      return;
-    }
-
     try {
       setLoading(true);
-
       const endpoint = isSignup ? SIGNUP_API : LOGIN_API;
 
      const payload = isSignup
@@ -111,11 +103,11 @@ function Login() {
   return (
     <div className="min-h-screen bg-slate-50">
       <div className="grid min-h-screen grid-cols-1 md:grid-cols-2">
-        <section className="relative hidden flex-col overflow-hidden bg-(--brand) px-10 py-16 text-white md:flex lg:px-20">
+        <section className="relative hidden flex-col overflow-hidden bg-(--warn) px-10 py-16 text-white md:flex lg:px-20">
           <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-sky-500/10 blur-3xl" />
           <div className="relative z-10 flex flex-col gap-y-30">
             <div>
-              <span className="mb-6 inline-flex rounded-md bg-white/5 px-4 py-2 text-xs font-bold tracking-[2px] text-(--brand-soft)">
+              <span className="mb-6 inline-flex rounded-md bg-white/20 px-4 py-2 text-xs font-bold tracking-[2px] text-(--brand-soft)">
                 GHIZA CONSOLE
               </span>
               <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tight lg:text-4xl">
@@ -129,14 +121,14 @@ function Login() {
             </div>
             <div className="mt-10 flex max-w-lg flex-col">
               <div className="flex items-start gap-3 text-md leading-7 text-slate-200">
-                <span className="text-xl text-(--warn)">•</span>
+                <span className="text-xl text-(--white)">•</span>
                 <p>
                   Orders, menu, discount codes, users, reviews and payouts
                   in one place
                 </p>
               </div>
               <div className="flex items-start gap-3 text-md leading-7 text-slate-200">
-                <span className="text-xl text-(--warn)">•</span>
+                <span className="text-xl text-(--white)">•</span>
                 <p>Every action is scoped to the signed-in role and restaurant</p>
               </div>
             </div>
@@ -161,7 +153,7 @@ function Login() {
 
             {/* Desktop Heading */}
             <div className="mb-8 hidden md:block">
-              <h2 className="mb-3 text-3xl font-bold tracking-tight text-slate-900">
+              <h2 className="mb-3 text-3xl font-bold tracking-tight text-(--warn)">
                 {isSignup ? "Create an account" : "Sign in"}
               </h2>
 
@@ -182,7 +174,7 @@ function Login() {
                 }}
                 className={`rounded-md py-2.5 text-sm font-semibold transition ${
                   !isSignup
-                    ? "bg-white text-[#0774b8] shadow-sm"
+                    ? "bg-white text-(--warn) shadow-sm"
                     : "text-slate-500"
                 }`}
               >Login</button>
@@ -194,7 +186,7 @@ function Login() {
                 }}
                 className={`rounded-md py-2.5 text-sm font-semibold transition ${
                   isSignup
-                    ? "bg-white text-[#0774b8] shadow-sm"
+                    ? "bg-white text-(--warn) shadow-sm"
                     : "text-slate-500"
                 }`}
               >
@@ -224,7 +216,7 @@ function Login() {
       autoComplete="tel"
       value={formData.phone}
       onChange={handleChange}
-      className="h-13 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-sky-600 focus:bg-white focus:ring-4 focus:ring-sky-600/10"
+      className="h-13 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-(--warn) focus:bg-white focus:ring-4 focus:ring-sky-600/10"
     />
   </div>
 )}
@@ -241,7 +233,7 @@ function Login() {
                   onChange={handleChange}
                   placeholder="Enter your email"
                   autoComplete="email"
-                  className="h-13 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-sky-600 focus:bg-white focus:ring-4 focus:ring-sky-600/10"
+                  className="h-13 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-(--warn) focus:bg-white focus:ring-4 focus:ring-sky-600/10"
                 />
               </div>
 
@@ -259,7 +251,7 @@ function Login() {
                   autoComplete={isSignup ? "new-password" : "current-password"}
                   value={formData.password}
                   onChange={handleChange}
-                  className="h-13 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-sky-600 focus:bg-white focus:ring-4 focus:ring-sky-600/10"
+                  className="h-13 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-(--warn) focus:bg-white focus:ring-4 focus:ring-sky-600/10"
                 />
               </div>
 
@@ -278,7 +270,7 @@ function Login() {
                     autoComplete="new-password"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="h-13 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-sky-600 focus:bg-white focus:ring-4 focus:ring-sky-600/10"
+                    className="h-13 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-(--warn) focus:bg-white focus:ring-4 focus:ring-sky-600/10"
                   />
                 </div>
               )}
@@ -286,7 +278,7 @@ function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="h-13 w-full rounded-lg bg-[#0774b8] text-sm font-bold text-white transition hover:bg-[#055b91] disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus:ring-4 focus:ring-sky-600/20 active:scale-[0.99]"
+                className="h-13 w-full rounded-lg bg-(--warn) text-sm font-bold text-white transition hover:bg-(--warn) disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus:ring-4 focus:ring-sky-600/20 active:scale-[0.99]"
               >
                 {loading
                   ? "Please wait..."
@@ -314,7 +306,7 @@ function Login() {
                   setIsSignup(!isSignup);
                   setError("");
                 }}
-                className="font-semibold text-[#0774b8] hover:underline"
+                className="font-semibold text-(--warn) hover:underline"
               >
                 {isSignup ? "Login here." : "Ask your restaurant owner to resend the invite."}
               </button>

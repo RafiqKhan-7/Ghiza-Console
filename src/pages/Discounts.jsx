@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import SwitchButton from "../components/SwitchButton";
 
-const API_BASE = "http://localhost:3000/api/discounts/create";
+const API_BASE = "http://localhost:3000/api/discounts";
+
 
 function Discounts() {
     const [error, setError] = useState("");
@@ -29,7 +30,7 @@ function Discounts() {
         async function fetchDiscounts() {
             try {
                 setFetching(true);
-                const res = await fetch(API_BASE, {
+                const res = await fetch(`${API_BASE}`, {
                     headers: getAuthHeaders(),
                 });
                 const data = await res.json();
@@ -85,11 +86,12 @@ function Discounts() {
                 live: formData.live,
             };
 
-            const res = await fetch(API_BASE, {
+            const res = await fetch(`${API_BASE}/create`, {
                 method: "POST",
                 headers: getAuthHeaders(),
                 body: JSON.stringify(payload),
             });
+
 
             const data = await res.json();
 
