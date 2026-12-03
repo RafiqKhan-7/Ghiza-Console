@@ -10,7 +10,6 @@ function Menu() {
   const [add, setAdd] = useState(false);
   const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState([]);
-
   const [formData, setFormData] = useState({
     section: "",
     itemName: "",
@@ -23,7 +22,7 @@ function Menu() {
   useEffect(() => {
     async function fetchMenu() {
       try {
-        const res = await fetch(GET_ITEM, { credentials: "include",});
+        const res = await fetch(GET_ITEM, { credentials: "include", });
         const data = await res.json();
         if (res.ok) {
           setUserData(data.items || []);
@@ -55,7 +54,7 @@ function Menu() {
       return;
     }
 
-    const payload = { ...formData, price: Number(formData.price), inStock: formData.status === "Available"};
+    const payload = { ...formData, price: Number(formData.price), inStock: formData.status === "Available" };
 
 
     try {
@@ -94,8 +93,8 @@ function Menu() {
     <div className=''>
       <div className='flex justify-between items-center'>
         <p className='text-sm md:text-lg'>Changes go live in the customer app immediately.</p>
-        <button className='hidden md:block p-2 bg-(--hieghtest-day) text-(--white) rounded-4xl font-semibold cursor-pointer' onClick={() => setAdd(true)} >+ Add item</button>
-        <button className='block md:hidden py-1 px-2  bg-(--hieghtest-day) text-(--white) rounded-full text-sm cursor-pointer' onClick={() => setAdd(true)}>+ Add</button>
+        <button className='hidden md:block p-2 bg-(--warn) text-(--white) rounded-4xl font-semibold cursor-pointer' onClick={() => setAdd(true)} >+ Add item</button>
+        <button className='block md:hidden py-1 px-2  bg-(--warn) text-(--white) rounded-full text-sm cursor-pointer' onClick={() => setAdd(true)}>+ Add</button>
       </div>
 
       {/* DESKTOP */}
@@ -122,7 +121,12 @@ function Menu() {
                     {item.status}
                   </td>
                   <td className="px-5 py-4">
-                    <SwitchButton />
+                    <SwitchButton
+                      checked={item.status === "Available"}
+                      onChange={(isChecked) => handleToggle(item.id || item._id, isChecked)}
+                    />
+
+
                   </td>
                 </tr>
               ))}
@@ -147,7 +151,10 @@ function Menu() {
                     </div>
                     <div className='flex justify-between items-center gap-2'>
                       <h1 className='font-bold'>AFG {item.price}</h1>
-                      <SwitchButton />
+                      <SwitchButton
+                      checked={item.status === "Available"}
+                      onChange={(isChecked) => handleToggle(item.id || item._id, isChecked)}
+                    />
                     </div>
                   </td>
                 </tr>

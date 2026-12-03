@@ -2,12 +2,31 @@ import React, { useState, useEffect } from "react";
 function Table() {
 
     const [orders, setOrders] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
-        fetch("src/data/data.json")
-            .then((response) => response.json())
-            .then((data) => setOrders(data.dashboardOrders))
-            .catch((error) => console.error(error));
+        fetch("http://localhost:3000/api/dashboard")
+            .then((response) => {
+                if (!response.ok) throw new Error("Fieled to fetch recently orders");
+                return response.json()
+            })
+            .then((data) => {
+                if (Array.isArray(data)) {
+                    setOrders(data);
+                }
+                else if (data & Array.isArray(data.orders)) {
+                    setOrders(data.orders)
+                }else{
+                    setOrders([])
+                }
+                setLoading(false)
+                console.log(data)
+            })
+            .catch((error) => {
+                setError(error.message);
+                setLoading(false)
+            });
     }, []);
 
     const statusStyles = {
@@ -15,6 +34,9 @@ function Table() {
         New: "bg-amber-100 text-amber-700",
         Ready: "bg-emerald-100 text-emerald-700",
     };
+
+    if (loading) return <p className="p-5 text-sm text-slate-500">Loading orders...</p>;
+    if (error) return <p className="p-5 text-sm text-red-600">Error: {error}</p>;
 
     return (
         <>
