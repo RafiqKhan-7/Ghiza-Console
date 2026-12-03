@@ -2,12 +2,25 @@ import React, { useState, useEffect } from 'react'
 
 function Payouts() {
     const [payoutsOrders, setPayoutsOrders] = useState([])
+    const [nextPayout, setNextPayout] = useState("AFN 0");
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch("/src/data/data.json")
-            .then((response) => response.json())
-            .then((data) => setPayoutsOrders(data.PayoutsOrders))
-            .catch((error) => console.error(error));
+        fetch("http://localhost:3000/api/payouts", { credentials: "include" })
+            .then((response) => {
+                if (!response.ok) throw new Error("Failed to fecth payoutes")
+                return response.json()
+            })
+            .then((data) => {
+
+                setPayoutsOrders(data.PayoutsOrders)
+                setNextPayout(data.nextPayoutAmount || "AFN 0");
+                setLoading(false)
+            })
+            .catch((error) => {
+                console.error(error);
+                setLoading(false);
+            });
     }, []);
 
     const statusStyles = {
@@ -15,6 +28,7 @@ function Payouts() {
         Scheduled: "bg-(--new-bg) text-(--new-color)"
     };
 
+      if (loading) return <p className="p-5 text-sm text-(--muted)">Loading payouts...</p>;
     return (
         <div className='flex flex-col'>
             <div className='flex justify-between items-center bg-(--brand) p-5 rounded-2xl'>

@@ -1,104 +1,456 @@
-import React from "react";
+
+import React, { useState, useEffect } from "react";
+import { RxCross2 } from "react-icons/rx";
+
+const API_BASE = "http://localhost:3000/api/reviews";
 
 function Reviews() {
+  const [reviews, setReviews] = useState([]);
+
+  const [stats, setStats] = useState({
+    totalReviews: 0, averageRating: "0.0", awaitingReply: 0,
+  });
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Reply modal state
+  const [selectedReview, setSelectedReview] = useState(null);
+  const [replyText, setReplyText] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  // Authentication Headers
+  function getAuthHeaders() {
+    const token = localStorage.getItem("token");
+
+    return {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+  }
+
+  // Fetch Reviews
+  useEffect(() => {
+    async function fetchReviews() {
+      try {
+        setLoading(true);
+        setError("");
+
+        const res = await fetch(API_BASE, {
+          headers: getAuthHeaders(),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          setError(data.message || "Failed to load reviews.");
+          return;
+        }
+
+        setReviews(
+          Array.isArray(data.reviews) ? data.reviews : []
+        );
+
+        if (data.stats) {
+          setStats(data.stats);
+        }
+      } catch (err) {
+        console.error("Fetch reviews error:", err);
+        setError("Unable to connect to the server.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchReviews();
+  }, []);
+
+  // Open Reply Modal
+  function openReplyModal(review) {
+    setSelectedReview(review);
+    setReplyText(review.reply || "");
+    setError("");
+  }
+
+  // Close Reply Modal
+  function closeReplyModal() {
+    if (submitting) return;
+
+    setSelectedReview(null);
+    setReplyText("");
+    setError("");
+  }
+
+  // Submit Reply
+  async function handleReplySubmit(e) {
+    e.preventDefault();
+
+    if (!replyText.trim() || !selectedReview) {
+      setError("Please write a reply before submitting.");
+      return;
+    }
+
+    try {
+      setSubmitting(true);
+      setError("");
+
+      const res = await fetch(
+        `${API_BASE}/${selectedReview._id}/reply`,
+        {
+          method: "PATCH",
+          headers: getAuthHeaders(),
+          body: JSON.stringify({
+            reply: replyText.trim(),
+          }),
+        }
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.message || "Failed to submit reply.");
+        return;
+      }
+
+      const updatedReview = data.review;
+
+      const updatedList = reviews.map((r) =>
+        r._id === selectedReview._id ? updatedReview : r
+      );
+
+      setReviews(updatedList);
+
+      setStats((prev) => ({
+        ...prev,
+        awaitingReply: updatedList.filter(
+          (r) => !r.replied
+        ).length,
+      }));
+
+      setSelectedReview(null);
+      setReplyText("");
+    } catch (err) {
+      console.error("Reply error:", err);
+      setError("Unable to connect to the server.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  // Format Review Date
+  function formatDate(dateStr) {
+    if (!dateStr) return "";
+
+    const date = new Date(dateStr);
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    const today = new Date();
+
+    if (date.toDateString() === today.toDateString()) {
+      return "Today";
+    }
+
+    const yesterday = new Date();
+    yesterday.setDate(today.getDate() - 1);
+
+    if (date.toDateString() === yesterday.toDateString()) {
+      return "Yesterday";
+    }
+
+    return date.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+    });
+  }
+
+  // Render Rating Stars
+  function renderStars(rating = 5) {
+    const validRating = Math.max(
+      0,
+      Math.min(5, Math.floor(Number(rating) || 0))
+    );
+
+    return Array.from({ length: validRating })
+      .map(() => "⭐")
+      .join(" ");
+  }
+
+  // Reply Button
+  function ReplyButton({ item }) {
+    return (
+      <button
+        type="button"
+        onClick={() => openReplyModal(item)}
+        className={`mt-2 cursor-pointer rounded-full border-0 px-2.5 py-1 text-xs ${item.replied
+            ? "bg-(--border-color) text-(--muted)"
+            : "bg-(--brand-soft) text-(--brand)"
+          }`}
+      >
+        {item.replied ? "Replied" : "Reply"}
+      </button>
+    );
+  }
+
   return (
     <main className="content">
+
+      {/* Error Message */}
+      {error && (
+        <p className="mb-3 text-sm font-semibold text-red-600">
+          {error}
+        </p>
+      )}
+
+      {/* DESKTOP VIEW */}
       <div className="hidden grid-cols-[250px_minmax(0,1fr)] items-start gap-5 md:grid">
-        <div className="font-inter rounded-xl border border-(--border-color) bg-(--white) p-2.5 leading-5">
-          <h2 className="mb-2.5 text-2xl font-bold text-(--dark)">5.3</h2>
-          <span className="text-[13px] text-(--dark)">3,312 Reviews</span>
-          <p className="text-sm text-(--muted)">Up 1.4 over the last 30 day. Two reviews waiting for a reply.</p>
+
+        {/* Review Statistics */}
+        <div className="font-inter rounded-xl border border-(--border-color) bg-(--white) p-3.5 leading-5">
+
+          <h2 className="mb-2.5 text-2xl font-bold text-(--dark)">
+            {stats.averageRating}
+          </h2>
+
+          <span className="text-[13px] text-(--dark)">
+            {stats.totalReviews} Reviews
+          </span>
+
+          <p className="mt-1 text-sm text-(--muted)">
+            {stats.awaitingReply}{" "}
+            {stats.awaitingReply === 1 ? "review" : "reviews"}{" "}
+            waiting for a reply.
+          </p>
         </div>
 
+        {/* Reviews List */}
         <div className="flex flex-col gap-2.5">
-          <div className="font-inter flex items-start justify-between gap-4 rounded-xl border border-(--border-color) bg-(--white) p-2.5">
-            <div className="flex flex-col items-start">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <h4 className="font-semibold text-(--dark)">Rahmanullah Sh.</h4>
-                <span>⭐ ⭐ ⭐ ⭐ ⭐</span>
-                <span className="text-xs text-(--muted)">#SF-2933</span>
-              </div>
-              <p className="text-[13px] text-(--muted)">Chapli Kabab was still hot and naan was fresh. Courier called before arriving.</p>
-              <button className="mt-1.5 border-0 text-xs text-(--muted) py-1 px-2 bg-(--border-color) rounded-full">Replied</button>
-            </div>
-            <span className="shrink-0 text-[13px] text-(--muted)">Yesterday</span>
-          </div>
 
-          <div className="font-inter flex items-start justify-between gap-4 rounded-xl border border-(--border-color) bg-(--white) p-2.5">
-            <div className="flex flex-col items-start">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <h4 className="font-semibold text-(--dark)">Ahmad A.</h4>
-                <span>⭐ ⭐ ⭐ ⭐ ⭐</span>
-                <span className="text-xs text-(--muted)">#SF-1031</span>
-              </div>
-              <p className="text-[13px] text-(--muted)">Palaw was excellent but the order took 1 hour instead of 40 minutes.</p>
-              <button className="mt-1.5 border-0 text-xs text-(--muted) bg-(--border-color) py-1 px-2 rounded-full">Replied</button>
-            </div>
-            <span className="shrink-0 text-[13px] text-slate-500">1 Jun</span>
-          </div>
+          {loading ? (
+            <p className="text-sm text-(--muted)">
+              Loading reviews...
+            </p>
+          ) : reviews.length === 0 ? (
+            <p className="text-sm text-(--muted)">
+              No reviews found yet.
+            </p>
+          ) : (
+            reviews.map((item) => (
+              <div
+                key={item._id}
+                className="font-inter flex items-start justify-between gap-4 rounded-xl border border-(--border-color) bg-(--white) p-3.5"
+              >
 
-          <div className="font-inter flex items-start justify-between gap-4 rounded-xl border border-(--border-color) bg-(--white) p-2.5">
-            <div className="flex flex-col items-start">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <h4 className="font-semibold text-slate-800">Salman h.</h4>
-                <span>⭐ ⭐ ⭐ ⭐ ⭐</span>
-                <span className="text-xs text-(--muted)">#SF-5137</span>
+                <div className="flex min-w-0 flex-col items-start">
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+
+                    <h4 className="font-semibold text-(--dark)">
+                      {item.customerName}
+                    </h4>
+
+                    <span>
+                      {renderStars(item.rating)}
+                    </span>
+
+                    <span className="text-xs text-(--muted)">
+                      #{item.orderId}
+                    </span>
+
+                  </div>
+
+                  <p className="mt-1 text-[13px] text-(--muted)">
+                    {item.comment}
+                  </p>
+
+                  {/* Existing Reply */}
+                  {item.replied && item.reply && (
+                    <p className="mt-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700">
+                      <span className="font-semibold">
+                        Your reply:
+                      </span>{" "}
+                      {item.reply}
+                    </p>
+                  )}
+
+                  <ReplyButton item={item} />
+
+                </div>
+
+                <span className="shrink-0 text-[13px] text-(--muted)">
+                  {formatDate(item.createdAt)}
+                </span>
+
               </div>
-              <p className="text-[13px] text-(--muted)">Kufta was missing from the bag.</p>
-              <button className="mt-1.5 border-0 text-xs text-(--brand) bg-(--brand-soft) py-1 px-2 rounded-full">Reply</button>
-            </div>
-            <span className="shrink-0 text-[13px] text-(--muted)">Today</span>
-          </div>
+            ))
+          )}
+
         </div>
       </div>
 
-      {/* MOBILE REVIEW PAGE */}
+      {/* MOBILE VIEW */}
       <div className="font-inter flex flex-col gap-4 md:hidden">
-        <div className="flex gap-5 items-center rounded-xl border border-(--border-color) bg-(--white) py-4 px-2">
-          <h2 className="text-2xl font-bold text-(--dark)">5.3</h2>
-          <p className="mt-1 text-sm text-(--muted)"><span>1,805 reviews</span> • Two waiting for a reply.</p>
+
+        {/* Mobile Statistics */}
+        <div className="flex items-center gap-5 rounded-xl border border-(--border-color) bg-(--white) px-3 py-4">
+
+          <h2 className="text-2xl font-bold text-(--dark)">
+            {stats.averageRating}
+          </h2>
+
+          <p className="mt-1 text-sm text-(--muted)">
+            <span>{stats.totalReviews} reviews</span>
+            {" • "}
+            {stats.awaitingReply} waiting for a reply.
+          </p>
+
         </div>
 
+        {/* Mobile Reviews List */}
         <div className="font-inter flex flex-col gap-2.5">
-          <div className="flex items-start justify-between gap-3 rounded-xl border border-(--border-color) bg-(--white) p-3">
-            <div className="flex min-w-0 flex-col items-start">
-              <div className="flex flex-wrap items-center gap-1">
-                <h4 className="font-semibold text-(--dark)">Shahid Sh.</h4>
-                <span>⭐ ⭐ ⭐ ⭐ ⭐</span>
-              </div>
-              <p className="mt-1 text-[13px] text-(--muted)">Chapli Kabab was still hot and naan was fresh. Courier called before arriving.</p>
-              <button className="mt-1.5 border-0 text-xs text-(--muted) bg-(--border-color) py-1 px-2 rounded-full ">Replied</button>
-            </div>
-            <span className="shrink-0 text-[13px] text-(--muted)">Yesterday</span>
-          </div>
 
-          <div className="font-inter flex items-start justify-between gap-3 rounded-xl border border-(--border-color) bg-(--white) p-3">
-            <div className="flex min-w-0 flex-col items-start">
-              <div className="flex flex-wrap items-center gap-1">
-                <h4 className="font-semibold text-(--dark)">Ahmad A.</h4>
-                <span>⭐ ⭐ ⭐ ⭐ ⭐</span>
-              </div>
-              <p className="mt-1 text-[13px] text-(--muted)">
-                Palaw was excellent but the order took 1 hour instead of 40 minutes.
-              </p>
-              <button className="mt-1.5 border-0 text-xs text-(--muted) bg-(--border-color) py-1 px-2 rounded-full ">Replied</button>
-            </div>
-            <span className="shrink-0 text-[13px] text-(--muted)">1 Jun</span>
-          </div>
+          {loading ? (
+            <p className="text-sm text-(--muted)">
+              Loading reviews...
+            </p>
+          ) : reviews.length === 0 ? (
+            <p className="text-sm text-(--muted)">
+              No reviews found yet.
+            </p>
+          ) : (
+            reviews.map((item) => (
+              <div
+                key={item._id}
+                className="flex items-start justify-between gap-3 rounded-xl border border-(--border-color) bg-(--white) p-3"
+              >
 
-          <div className="font-inter flex items-start justify-between gap-3 rounded-xl border border-(--border-color) bg-(--white) p-3">
-            <div className="flex min-w-0 flex-col items-start">
-              <div className="flex flex-wrap items-center gap-1">
-                <h4 className="font-semibold text-(--dark)">Salman h.</h4>
-                <span>⭐ ⭐ ⭐ ⭐ ⭐</span>
+                <div className="flex min-w-0 flex-col items-start">
+
+                  <div className="flex flex-wrap items-center gap-1">
+
+                    <h4 className="font-semibold text-(--dark)">
+                      {item.customerName}
+                    </h4>
+
+                    <span>
+                      {renderStars(item.rating)}
+                    </span>
+
+                  </div>
+
+                  <p className="mt-1 text-[13px] text-(--muted)">
+                    {item.comment}
+                  </p>
+
+                  {/* Existing Reply */}
+                  {item.replied && item.reply && (
+                    <p className="mt-1.5 rounded-lg bg-slate-50 px-2 py-1 text-xs text-slate-700">
+                      <span className="font-semibold">
+                        Reply:
+                      </span>{" "}
+                      {item.reply}
+                    </p>
+                  )}
+
+                  <ReplyButton item={item} />
+
+                </div>
+
+                <span className="shrink-0 text-[13px] text-(--muted)">
+                  {formatDate(item.createdAt)}
+                </span>
+
               </div>
-              <p className="mt-1 text-[13px] text-(--muted)">Kufta was missing from the bag.</p>
-              <button className="mt-1.5 border-0 text-xs text-(--brand) bg-(--brand-soft) py-1 px-2 rounded-full">Reply</button>
-            </div>
-            <span className="shrink-0 text-[13px] text-(--muted)">Today</span>
-          </div>
+            ))
+          )}
+
         </div>
       </div>
+
+      {/* REPLY MODAL */}
+      {selectedReview && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-500/50 p-4">
+
+          <form
+            onSubmit={handleReplySubmit}
+            className="w-full max-w-md rounded-xl bg-white p-5 shadow-xl"
+          >
+
+            {/* Modal Header */}
+            <div className="mb-3 flex items-center justify-between">
+
+              <h3 className="text-base font-bold text-(--dark)">
+                Reply to {selectedReview.customerName}
+              </h3>
+
+              <button
+                type="button"
+                onClick={closeReplyModal}
+                disabled={submitting}
+                className="rounded-full bg-(--danger-bg) p-1 text-lg text-(--danger) disabled:opacity-50"
+              >
+                <RxCross2 />
+              </button>
+
+            </div>
+
+            {/* Customer Comment */}
+            <div className="mb-4 rounded-lg bg-slate-50 p-3">
+
+              <p className="mb-1 text-xs font-semibold text-(--muted)">
+                Customer Review
+              </p>
+
+              <p className="text-sm text-(--dark)">
+                {selectedReview.comment}
+              </p>
+
+            </div>
+
+            {/* Reply Input */}
+            <div className="mb-4">
+
+              <label className="mb-2 block text-sm font-semibold text-(--dark)">
+                Your Reply
+              </label>
+
+              <textarea
+                rows={4}
+                placeholder="Write your response to the customer..."
+                value={replyText}
+                onChange={(e) => setReplyText(e.target.value)}
+                disabled={submitting}
+                className="w-full resize-none rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-(--brand) disabled:opacity-50"
+              />
+
+            </div>
+
+            {/* Modal Buttons */}
+            <div className="flex justify-end gap-2">
+
+              <button
+                type="button"
+                onClick={closeReplyModal}
+                disabled={submitting}
+                className="cursor-pointer rounded-full border border-(--border-color) px-4 py-2 text-sm font-semibold text-(--muted) disabled:opacity-50"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                disabled={submitting || !replyText.trim()}
+                className="cursor-pointer rounded-full bg-(--brand) px-5 py-2 text-sm font-semibold text-(--white) disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {submitting ? "Sending..." : "Send Reply"}
+              </button>
+
+            </div>
+
+          </form>
+        </div>
+      )}
+
     </main>
   );
 }
