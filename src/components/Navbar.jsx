@@ -1,6 +1,8 @@
 import React from 'react'
 import "../App.css"
+import { useNavigate } from 'react-router-dom'
 function Navbar({title}) {
+  const nevigate = useNavigate()
   console.log(title)
   return (
     <>
@@ -11,7 +13,7 @@ function Navbar({title}) {
       </div>
       <div className='flex justify-between items-center gap-4 '>
         <input className=' hidden md:block w-60 py-1.5 px-2 border border-(--border-color) rounded-md outline-0 bg-(--bg) ' type="text" placeholder='Search orders or customers' />
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-(--warn) text-(--white) font-bold">RK</div>
+        <button className="flex h-10 w-10 items-center justify-center rounded-full bg-(--warn) text-(--white) font-bold cursor-pointer" onClick={()=> nevigate("/profile")}>RK</button>
       </div>
     </nav>
 
@@ -24,7 +26,7 @@ function Navbar({title}) {
       <div className='flex justify-between items-center gap-4 '>
         <input className=' hidden md:block w-60 py-1.5 px-2 border border-gray-200 rounded-md outline-0 bg-gray-50 ' type="text" placeholder='Search orders or customers' />
         <h2 className='text-xs font-bold bg-(--dark) text-(--bg) rounded-2xl py-1 px-2'>super admin</h2>
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-(--warn) text-(--white) font-bold">RK</div>
+        <button className="flex h-10 w-10 items-center justify-center rounded-full bg-(--warn) text-(--white) font-bold cursor-pointer" onClick={() => nevigate("/profile")}>RK</button>
       </div>
     </nav>
     </>

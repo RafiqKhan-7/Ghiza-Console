@@ -8,7 +8,6 @@ function OrderCard() {
   const navigate = useNavigate();
   const [order, setOrder] = useState(location.state?.order);
 
-
   function handleAccept() {
 
     const updatedOrder = {...order, status: "Accepted"};
@@ -62,15 +61,6 @@ function OrderCard() {
 
             <tr>
               <td colSpan={2} className="px-5 py-4">
-                <button
-                  onClick={handleAccept}
-                  disabled={order.status === "Accepted"}
-                  className={`rounded-full px-3 py-2 text-xs font-semibold text-white ${order.status === "Accepted"
-                      ? "bg-(--ok)"
-                      : "bg-(--brand)"
-                    }`}>
-                  {order.status}
-                </button>
               </td>
             </tr>
           </tbody>

@@ -6,7 +6,7 @@ function TabletNavbar() {
     ["Orders", "/orders"],
     ["Menu", "/menu"],
     ["Discount Codes", "/discounts"],
-    ["Users & Roles", "/users&roles"],
+    ["Users & Roles", "/users_roles"],
     ["Restaurants", "/restaurants"],
     ["Reviews", "/reviews"],
     ["Payouts", "/payouts"],
