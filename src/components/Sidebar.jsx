@@ -1,25 +1,21 @@
 import React from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import "../App.css";
+import Logout from '../pages/Logout';
 
 function Sidebar({ className = "", setPageTitle }) {
-    const navigate = useNavigate();
     const navLinks = [
         ["Dashboard", "/"],
         ["Orders", "/orders"],
         ["Menu", "/menu"],
         ["Discount Codes", "/discounts"],
-        ["Users & Roles", "/users&roles"],
+        ["Users & Roles", "/users_roles"],
         ["Restaurants", "/restaurants"],
         ["Reviews", "/reviews"],
         ["Payouts", "/payouts"],
         ["Settings", "/settings"]
     ];
 
-    function handleLogout() {
-        localStorage.removeItem("isLoggedIn");
-        navigate("/login", { replace: true });
-    }
     return (
         <aside className={`fixed top-0 left-0 z-50 flex h-screen w-62.5 flex-col overflow-hidden border-r border-gray-200 bg-white ${className}`}>
             <div className="flex flex-col border-b border-gray-200 p-4">
@@ -54,7 +50,9 @@ function Sidebar({ className = "", setPageTitle }) {
                         <span className='text-sm'>Super admin</span>
                     </div>
                 </div>
-                <button className='border border-gray-300 py-1.5 my-2 rounded-full hover:bg-(--muted) text-md font-medium' onClick={handleLogout}>Sign out</button>
+                <div className='border border-gray-300 my-2 rounded-full bg-black/10 hover:bg-red-200 text-md font-medium flex items-center justify-center'>
+                    <Logout />
+                </div>
             </div>
         </aside>
     );
