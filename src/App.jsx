@@ -7,13 +7,14 @@ import Login from "./pages/Login";
 import AdminLayout from "./layouts/AdminLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Discounts from "./pages/Discounts";
-import Users_roles from "./pages/Users&roles";
+import Users_roles from "./pages/User_roles";
 import Restaurants from "./pages/Restaurants";
 import Reviews from "./pages/Reviews";
 import Payouts from "./pages/Payouts";
 import Settings from "./pages/Settings";
 import More from "./pages/More";
 import OrderDetails from "./components/OrderDetails";
+import Profile from "./pages/Profile";
 function App() {
   return (
     <>
@@ -26,12 +27,13 @@ function App() {
             <Route path="/order-details" element ={<OrderDetails/>}/>
             <Route path="/menu" element={<Menu />} />
             <Route path="/discounts" element={<Discounts />} />
-            <Route path="/users&roles" element={<Users_roles />} />
+            <Route path="/users_roles" element={<Users_roles />} />
             <Route path="/restaurants" element={<Restaurants />} />
             <Route path="/reviews" element={<Reviews />} />
             <Route path="/payouts" element={<Payouts />} />
-            <Route path="settings" element={<Settings />} />
+            <Route path="/settings" element={<Settings />} />
             <Route path="/more" element={<More />} />
+            <Route path="/profile" element ={<Profile/>}/>
           </Route>
         </Route>
       </Routes>
