@@ -22,7 +22,11 @@ function Menu() {
   useEffect(() => {
     async function fetchMenu() {
       try {
-        const res = await fetch(GET_ITEM, { credentials: "include", });
+        const token = localStorage.getItem("token");
+        const res = await fetch(GET_ITEM, {        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
         const data = await res.json();
         if (res.ok) {
           setUserData(data.items || []);
@@ -57,15 +61,21 @@ function Menu() {
     const payload = { ...formData, price: Number(formData.price), inStock: formData.status === "Available" };
 
 
+    const token = localStorage.getItem("token")
+  console.log("My Token:", token);
+
     try {
       const res = await fetch(ADD_ITEM, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
         credentials: "include",
         body: JSON.stringify(payload),
       });
+
+      
       const data = await res.json();
 
       if (!res.ok) {
@@ -88,6 +98,7 @@ function Menu() {
       console.error("Error submitting item:", error);
     }
   }
+
 
   return (
     <div className=''>

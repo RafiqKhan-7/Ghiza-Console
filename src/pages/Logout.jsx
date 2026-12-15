@@ -1,6 +1,5 @@
 
 import { useNavigate } from "react-router-dom";
-// import { LogOut } from "lucide-react";
 import { FiLogOut } from "react-icons/fi";
 import api from "../api/axios";
 
@@ -10,12 +9,13 @@ function Logout() {
 
   async function handleLogout() {
     try {
-      await api.post("/auth/logout");
+      await api.post("/auth/logout");      
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
     } catch (error) {
       console.error("Logout API error:", error);
     } finally {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
+
 
       navigate("/login", { replace: true });
     }
