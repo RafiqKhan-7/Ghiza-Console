@@ -9,7 +9,7 @@ export default function Settings() {
         name: "Kowata Kabab House",
         address: "Street 15, Share-e-Naw, Kabul",
         prepTime: "25 - 35 min",
-        minimumOrder: "AFN 200",
+        minimumOrder: " 200",
     });
 
     useEffect(() =>{

@@ -426,7 +426,7 @@ function Users_roles() {
                                 />
                             </label>
                             <label className="block text-xs font-semibold text-slate-500">
-                                Email / Contact
+                                Email
                                 <input
                                     name="address"
                                     value={inviteForm.address}

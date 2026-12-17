@@ -13,7 +13,7 @@ function Payouts() {
             })
             .then((data) => {
 
-                setPayoutsOrders(data.PayoutsOrders)
+                setPayoutsOrders(data.PayoutsOrders || [])
                 setNextPayout(data.nextPayoutAmount || "AFN 0");
                 setLoading(false)
             })

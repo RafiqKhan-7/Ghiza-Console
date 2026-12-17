@@ -23,9 +23,8 @@ function Menu() {
     async function fetchMenu() {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch(GET_ITEM, {        headers: {
-          Authorization: `Bearer ${token}`
-        }
+        const res = await fetch(GET_ITEM, { credentials: "include",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
         const data = await res.json();
         if (res.ok) {
@@ -62,8 +61,7 @@ function Menu() {
 
 
     const token = localStorage.getItem("token")
-  console.log("My Token:", token);
-
+    
     try {
       const res = await fetch(ADD_ITEM, {
         method: "POST",

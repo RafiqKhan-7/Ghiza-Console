@@ -203,18 +203,18 @@ function Login() {
               {isSignup && (
   <div>
     <label
-      htmlFor="phone"
+      htmlFor="fullName"
       className="mb-2 block text-[11px] font-bold tracking-[1.2px] text-slate-700"
     >
-      PHONE NUMBER
+      Full Name
     </label>
     <input
-      id="phone"
+      id="name"
       type="tel"
-      name="phone"
-      placeholder="Enter your phone number"
+      name="name"
+      placeholder="Enter your Full Name"
       autoComplete="tel"
-      value={formData.phone}
+      value={formData.name}
       onChange={handleChange}
       className="h-13 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-(--warn) focus:bg-white focus:ring-4 focus:ring-sky-600/10"
     />
